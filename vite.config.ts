@@ -12,7 +12,7 @@ export default defineConfig({
 		// Please make sure that '@tanstack/router-plugin' is passed before '@vitejs/plugin-react'
 		tanstackRouter({
 			target: "react",
-			routeToken: "layout", // Important if you want to use "layout.tsx" for the layout
+			// routeToken: "layout", // Important if you want to use "layout.tsx" for the layout
 			autoCodeSplitting: true,
 		}),
 		react(),

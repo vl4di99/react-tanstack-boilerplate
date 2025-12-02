@@ -9,51 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
-import { Route as appLayoutRouteImport } from './routes/(app)/layout'
-import { Route as appIndexRouteImport } from './routes/(app)/index'
-import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
+import { Route as authLayoutRouteImport } from './routes/(auth)/_layout'
+import { Route as appLayoutRouteImport } from './routes/(app)/_layout'
+import { Route as appLayoutIndexRouteImport } from './routes/(app)/_layout/index'
+import { Route as authLayoutLoginIndexRouteImport } from './routes/(auth)/_layout/login/index'
 
 const authLayoutRoute = authLayoutRouteImport.update({
-  id: '/(auth)',
+  id: '/(auth)/_layout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const appLayoutRoute = appLayoutRouteImport.update({
-  id: '/(app)',
+  id: '/(app)/_layout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const appIndexRoute = appIndexRouteImport.update({
+const appLayoutIndexRoute = appLayoutIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => appLayoutRoute,
 } as any)
-const authLoginIndexRoute = authLoginIndexRouteImport.update({
+const authLayoutLoginIndexRoute = authLayoutLoginIndexRouteImport.update({
   id: '/login/',
   path: '/login/',
   getParentRoute: () => authLayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof appIndexRoute
-  '/login': typeof authLoginIndexRoute
+  '/': typeof appLayoutIndexRoute
+  '/login': typeof authLayoutLoginIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof appIndexRoute
-  '/login': typeof authLoginIndexRoute
+  '/': typeof appLayoutIndexRoute
+  '/login': typeof authLayoutLoginIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/(app)': typeof appLayoutRouteWithChildren
-  '/(auth)': typeof authLayoutRouteWithChildren
-  '/(app)/': typeof appIndexRoute
-  '/(auth)/login/': typeof authLoginIndexRoute
+  '/(app)/_layout': typeof appLayoutRouteWithChildren
+  '/(auth)/_layout': typeof authLayoutRouteWithChildren
+  '/(app)/_layout/': typeof appLayoutIndexRoute
+  '/(auth)/_layout/login/': typeof authLayoutLoginIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/' | '/login'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/login'
-  id: '__root__' | '/(app)' | '/(auth)' | '/(app)/' | '/(auth)/login/'
+  id:
+    | '__root__'
+    | '/(app)/_layout'
+    | '/(auth)/_layout'
+    | '/(app)/_layout/'
+    | '/(auth)/_layout/login/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -63,43 +68,43 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(auth)': {
-      id: '/(auth)'
-      path: '/'
-      fullPath: '/'
+    '/(auth)/_layout': {
+      id: '/(auth)/_layout'
+      path: ''
+      fullPath: ''
       preLoaderRoute: typeof authLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)': {
-      id: '/(app)'
-      path: '/'
-      fullPath: '/'
+    '/(app)/_layout': {
+      id: '/(app)/_layout'
+      path: ''
+      fullPath: ''
       preLoaderRoute: typeof appLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)/': {
-      id: '/(app)/'
+    '/(app)/_layout/': {
+      id: '/(app)/_layout/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof appIndexRouteImport
+      preLoaderRoute: typeof appLayoutIndexRouteImport
       parentRoute: typeof appLayoutRoute
     }
-    '/(auth)/login/': {
-      id: '/(auth)/login/'
+    '/(auth)/_layout/login/': {
+      id: '/(auth)/_layout/login/'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof authLoginIndexRouteImport
+      preLoaderRoute: typeof authLayoutLoginIndexRouteImport
       parentRoute: typeof authLayoutRoute
     }
   }
 }
 
 interface appLayoutRouteChildren {
-  appIndexRoute: typeof appIndexRoute
+  appLayoutIndexRoute: typeof appLayoutIndexRoute
 }
 
 const appLayoutRouteChildren: appLayoutRouteChildren = {
-  appIndexRoute: appIndexRoute,
+  appLayoutIndexRoute: appLayoutIndexRoute,
 }
 
 const appLayoutRouteWithChildren = appLayoutRoute._addFileChildren(
@@ -107,11 +112,11 @@ const appLayoutRouteWithChildren = appLayoutRoute._addFileChildren(
 )
 
 interface authLayoutRouteChildren {
-  authLoginIndexRoute: typeof authLoginIndexRoute
+  authLayoutLoginIndexRoute: typeof authLayoutLoginIndexRoute
 }
 
 const authLayoutRouteChildren: authLayoutRouteChildren = {
-  authLoginIndexRoute: authLoginIndexRoute,
+  authLayoutLoginIndexRoute: authLayoutLoginIndexRoute,
 }
 
 const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
